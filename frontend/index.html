@@ -21,6 +21,7 @@
         <div class="header-brand">
             <i class="fas fa-robot"></i>
             <span>r2-claw</span>
+            <small>I'll figure it out</small>
         </div>
         <div class="header-actions">
             <button id="refresh-btn" class="btn-icon" onclick="loadDashboard()">
@@ -29,55 +30,79 @@
         </div>
     </header>
 
-    <!-- Main Content -->
+    <!-- Main Dashboard -->
     <main class="dashboard">
-        <!-- Projects Card -->
+        
+        <!-- System Status -->
+        <section class="dashboard-card system-card">
+            <div class="card-header">
+                <h2><i class="fas fa-server"></i> Sistema</h2>
+            </div>
+            <div class="card-content">
+                <div id="system-status" class="system-grid">
+                    <div class="sys-item">
+                        <span class="sys-label">CPU</span>
+                        <span id="cpu-val" class="sys-value">--%</span>
+                    </div>
+                    <div class="sys-item">
+                        <span class="sys-label">Memòria</span>
+                        <span id="mem-val" class="sys-value">--%</span>
+                    </div>
+                    <div class="sys-item">
+                        <span class="sys-label">Disc</span>
+                        <span id="disk-val" class="sys-value">--%</span>
+                    </div>
+                    <div class="sys-item">
+                        <span class="sys-label">Estat</span>
+                        <span id="status-val" class="sys-value status-ok">OK</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects -->
         <section class="dashboard-card">
             <div class="card-header">
                 <h2><i class="fas fa-code-branch"></i> Projectes</h2>
             </div>
             <div class="card-content">
-                <div id="projects-list" class="list-container">
-                    <p class="loading">Carregant...</p>
-                </div>
+                <div id="projects-list" class="list-container"></div>
             </div>
         </section>
 
-        <!-- Cron Jobs Card -->
+        <!-- Cron Jobs -->
         <section class="dashboard-card">
             <div class="card-header">
                 <h2><i class="fas fa-clock"></i> Tasques Cron</h2>
             </div>
             <div class="card-content">
-                <div id="cron-list" class="list-container">
-                    <p class="loading">Carregant...</p>
-                </div>
+                <div id="cron-list" class="list-container"></div>
             </div>
         </section>
 
-        <!-- Sessions Card -->
+        <!-- Sessions -->
         <section class="dashboard-card">
             <div class="card-header">
-                <h2><i class="fas fa-comments"></i> Sessions Actives</h2>
+                <h2><i class="fas fa-comments"></i> Sessions</h2>
             </div>
             <div class="card-content">
-                <div id="sessions-list" class="list-container">
-                    <p class="loading">Carregant...</p>
-                </div>
+                <div id="sessions-list" class="list-container"></div>
             </div>
         </section>
 
-        <!-- Memory Card -->
+        <!-- Memory -->
         <section class="dashboard-card">
             <div class="card-header">
-                <h2><i class="fas fa-brain"></i> Memòria Recent</h2>
+                <h2><i class="fas fa-brain"></i> Memòria</h2>
+                <button class="btn-small" onclick="showAddMemory()">
+                    <i class="fas fa-plus"></i> Afegir
+                </button>
             </div>
             <div class="card-content">
-                <div id="memory-list" class="list-container">
-                    <p class="loading">Carregant...</p>
-                </div>
+                <div id="memory-list" class="list-container"></div>
             </div>
         </section>
+
     </main>
 
     <!-- Memory Modal -->
@@ -89,6 +114,34 @@
             </div>
             <div class="modal-body">
                 <pre id="memory-content"></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Memory Modal -->
+    <div id="add-memory-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-plus"></i> Afegir Nota</h2>
+                <button class="modal-close" onclick="closeAddMemoryModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label>Nota</label>
+                    <textarea id="memory-note" placeholder="Escriu una nota..."></textarea>
+                </div>
+                <div class="input-group">
+                    <label>Tag</label>
+                    <select id="memory-tag">
+                        <option value="general">General</option>
+                        <option value="projecte">Projecte</option>
+                        <option value="recordatori">Recordatori</option>
+                        <option value="idea">Idea</option>
+                    </select>
+                </div>
+                <button class="primary-btn" onclick="addMemory()">
+                    <i class="fas fa-save"></i> Guardar
+                </button>
             </div>
         </div>
     </div>
