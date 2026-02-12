@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🦑 r2-claw | OpenClaw Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="wave wave1"></div>
+        <div class="wave wave2"></div>
+        <div class="wave wave3"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-brand">
+            <i class="fas fa-robot"></i>
+            <span>r2-claw</span>
+        </div>
+        <div class="header-actions">
+            <button id="refresh-btn" class="btn-icon" onclick="loadDashboard()">
+                <i class="fas fa-sync-alt"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="dashboard">
+        <!-- Projects Card -->
+        <section class="dashboard-card">
+            <div class="card-header">
+                <h2><i class="fas fa-code-branch"></i> Projectes</h2>
+            </div>
+            <div class="card-content">
+                <div id="projects-list" class="list-container">
+                    <p class="loading">Carregant...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cron Jobs Card -->
+        <section class="dashboard-card">
+            <div class="card-header">
+                <h2><i class="fas fa-clock"></i> Tasques Cron</h2>
+            </div>
+            <div class="card-content">
+                <div id="cron-list" class="list-container">
+                    <p class="loading">Carregant...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sessions Card -->
+        <section class="dashboard-card">
+            <div class="card-header">
+                <h2><i class="fas fa-comments"></i> Sessions Actives</h2>
+            </div>
+            <div class="card-content">
+                <div id="sessions-list" class="list-container">
+                    <p class="loading">Carregant...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Memory Card -->
+        <section class="dashboard-card">
+            <div class="card-header">
+                <h2><i class="fas fa-brain"></i> Memòria Recent</h2>
+            </div>
+            <div class="card-content">
+                <div id="memory-list" class="list-container">
+                    <p class="loading">Carregant...</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Memory Modal -->
+    <div id="memory-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-brain"></i> Memòria</h2>
+                <button class="modal-close" onclick="closeMemoryModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <pre id="memory-content"></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
